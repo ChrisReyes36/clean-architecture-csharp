@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/doc/" />
+  <Folder Name="/src/" />
+  <Folder Name="/src/API/" />
+  <Folder Name="/src/Core/" />
+  <Folder Name="/src/Infrastructure/" />
+  <Folder Name="/test/" />
+  <Project Path="ConsoleApp/ConsoleApp.csproj" />
+  <Project Path="Data/Data.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+</Solution>
