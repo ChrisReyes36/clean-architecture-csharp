@@ -1,11 +1,15 @@
 <Solution>
   <Folder Name="/doc/" />
   <Folder Name="/src/" />
-  <Folder Name="/src/API/" />
-  <Folder Name="/src/Core/" />
-  <Folder Name="/src/Infrastructure/" />
+  <Folder Name="/src/API/">
+    <Project Path="API/API.csproj" Id="7cf84d1c-3e3c-4205-839d-612d8849844b" />
+  </Folder>
+  <Folder Name="/src/Core/">
+    <Project Path="Application/Application.csproj" Id="0d7c2e2f-4e22-4256-95b4-a97babcc61e9" />
+    <Project Path="Domain/Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="Data/Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/test/" />
-  <Project Path="ConsoleApp/ConsoleApp.csproj" />
-  <Project Path="Data/Data.csproj" />
-  <Project Path="Domain/Domain.csproj" />
 </Solution>
