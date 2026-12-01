@@ -1,17 +1,14 @@
-﻿using Application.Contracts.Persistence;
+using Application.Contracts.Persistence;
 using Application.Exceptions;
-using Application.Features.Streamers.Commands.UpdateStreamer;
-using AutoMapper;
 using Domain;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Features.Streamers.Commands.DeleteStreamer
 {
-    public class DeleteStreamerCommandHandler(IStreamerRepository streamerRepository, IMapper mapper, ILogger<DeleteStreamerCommandHandler> logger) : IRequestHandler<DeleteStreamerCommand>
+    public class DeleteStreamerCommandHandler(IStreamerRepository streamerRepository, ILogger<DeleteStreamerCommandHandler> logger) : IRequestHandler<DeleteStreamerCommand>
     {
         private readonly IStreamerRepository _streamerRepository = streamerRepository;
-        private readonly IMapper _mapper = mapper;
         private readonly ILogger<DeleteStreamerCommandHandler> _logger = logger;
 
         public async Task Handle(DeleteStreamerCommand request, CancellationToken cancellationToken)
@@ -20,13 +17,13 @@ namespace Application.Features.Streamers.Commands.DeleteStreamer
 
             if (streamerToDelete == null)
             {
-                _logger.LogError($"Streamer not found with id {request.Id}");
+                _logger.LogWarning("Streamer not found with id {StreamerId}", request.Id);
                 throw new NotFoundException(nameof(Streamer), request.Id);
             }
 
             await _streamerRepository.DeleteAsync(streamerToDelete);
 
-            _logger.LogInformation($"The streamer {request.Id} was successfully deleted");
+            _logger.LogInformation("The streamer {StreamerId} was successfully deleted", request.Id);
 
         }
     }

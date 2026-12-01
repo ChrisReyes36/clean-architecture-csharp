@@ -1,4 +1,4 @@
-﻿using Application.Contracts.Persistence;
+using Application.Contracts.Persistence;
 using Domain;
 using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -7,7 +7,7 @@ namespace Infrastructure.Repositories
 {
     public class VideoRepository(StreamerDbContext context) : RepositoryBase<Video>(context), IVideoRepository
     {
-        public async Task<Video> GetVideoByName(string name)
+        public async Task<Video?> GetVideoByName(string name)
         {
             return await _context.Videos!.Where(video => video.Name == name).FirstOrDefaultAsync();
         }

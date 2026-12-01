@@ -1,4 +1,4 @@
-﻿using Domain;
+using Domain;
 using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Persistence
@@ -11,7 +11,7 @@ namespace Infrastructure.Persistence
             {
                 context.Streamers!.AddRange(GetPreconfiguredStreamer());
                 await context.SaveChangesAsync();
-                logger.LogInformation($"We are inserting new records at db {nameof(StreamerDbContext)}");
+                logger.LogInformation("We are inserting new records at db {DbContext}", nameof(StreamerDbContext));
             }
         }
 

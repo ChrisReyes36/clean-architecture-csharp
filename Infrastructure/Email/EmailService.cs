@@ -1,4 +1,4 @@
-﻿using Application.Contracts.Infrastructure;
+using Application.Contracts.Infrastructure;
 using Application.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -9,8 +9,8 @@ namespace Infrastructure.Email
 {
     public class EmailService(IOptions<EmailSettings> emailSettings, ILogger<EmailService> logger) : IEmailService
     {
-        public EmailSettings _emailSettings { get; } = emailSettings.Value;
-        public ILogger<EmailService> _logger { get; } = logger;
+        private readonly EmailSettings _emailSettings = emailSettings.Value;
+        private readonly ILogger<EmailService> _logger = logger;
 
         public async Task<bool> SendEmail(Application.Models.Email email)
         {

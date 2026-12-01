@@ -24,6 +24,8 @@ if (app.Environment.IsDevelopment())
     });
 }
 
+app.UseMiddleware<API.Middleware.ExceptionMiddleware>();
+
 app.UseAuthorization();
 
 app.MapControllers();

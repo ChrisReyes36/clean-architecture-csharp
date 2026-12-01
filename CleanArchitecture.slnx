@@ -9,7 +9,7 @@
     <Project Path="Domain/Domain.csproj" />
   </Folder>
   <Folder Name="/src/Infrastructure/">
-    <Project Path="Data/Infrastructure.csproj" />
+    <Project Path="Infrastructure/Infrastructure.csproj" />
   </Folder>
   <Folder Name="/test/" />
 </Solution>

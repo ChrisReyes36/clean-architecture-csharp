@@ -1,4 +1,4 @@
-﻿using MediatR;
+using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Behaviours
@@ -16,7 +16,7 @@ namespace Application.Behaviours
             catch(Exception ex)
             {
                 var requestName = typeof(TRequest).Name;
-                _logger.LogError(ex, "Aplication Request: Ocurred an exception for the request {Name} {@Request}", requestName, request);
+                _logger.LogError(ex, "Application request: an exception occurred for request {Name} {@Request}", requestName, request);
                 throw;
             }
         }

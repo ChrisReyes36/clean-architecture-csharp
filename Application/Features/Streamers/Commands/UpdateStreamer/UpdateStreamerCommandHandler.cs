@@ -1,4 +1,4 @@
-﻿using Application.Contracts.Persistence;
+using Application.Contracts.Persistence;
 using Application.Exceptions;
 using AutoMapper;
 using Domain;
@@ -19,7 +19,7 @@ namespace Application.Features.Streamers.Commands.UpdateStreamer
 
             if (streamerToUpdate == null)
             {
-                _logger.LogError($"Streamer not found with id {request.Id}");
+                _logger.LogWarning("Streamer not found with id {StreamerId}", request.Id);
                 throw new NotFoundException(nameof(Streamer), request.Id);
             }
 
@@ -27,7 +27,7 @@ namespace Application.Features.Streamers.Commands.UpdateStreamer
 
             await _streamerRepository.UpdateAsync(streamerToUpdate);
 
-            _logger.LogInformation($"The streamer {request.Id} was successfully updated");
+            _logger.LogInformation("The streamer {StreamerId} was successfully updated", request.Id);
 
         }
     }
