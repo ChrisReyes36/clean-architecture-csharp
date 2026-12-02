@@ -9,6 +9,7 @@
     <Project Path="Domain/Domain.csproj" />
   </Folder>
   <Folder Name="/src/Infrastructure/">
+    <Project Path="Identity/Identity.csproj" Id="e63cdcaf-f382-4b7b-a62e-864bbae6289f" />
     <Project Path="Infrastructure/Infrastructure.csproj" />
   </Folder>
   <Folder Name="/test/" />
