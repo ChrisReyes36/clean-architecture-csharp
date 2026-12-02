@@ -1,3 +1,4 @@
+using API.Middleware;
 using Application;
 using Identity;
 using Infrastructure;
@@ -33,7 +34,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseMiddleware<API.Middleware.ExceptionMiddleware>();
+app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseAuthentication();
 app.UseAuthorization();
